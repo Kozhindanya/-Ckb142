@@ -2,6 +2,7 @@
 #include <math.h>
 #include <stdlib.h>
 #include <float.h>
+
 /**
  * @brief Вычисляет значение функции y = sqrt(1 - x) - tan(x)
  * @param x Значение аргумента
@@ -14,6 +15,15 @@ double Y(const double x);
  * @return Введённое число
  */
 double getDouble();
+
+/**
+ * @brief Проверяет корректность границ интервала и шага
+ * @param beginning Начало интервала
+ * @param end Конец интервала
+ * @param step Шаг интервала
+ * @return 1, если параметры корректны, иначе 0
+ */
+int isValidRange(const double beginning, const double end, const double step);
 
 /**
  * @brief Точка входа в программу
@@ -30,7 +40,7 @@ int main()
     printf("Введите шаг интервала (0.1):\n");
     double step = getDouble();
 
-    if (step <= 0 || beginning > end)
+    if (!isValidRange(beginning, end, step))
     {
         printf("Ошибка\n");
         return 1;
@@ -45,7 +55,7 @@ int main()
         }
         else
         {
-            printf("%.2f\t\t%lf\n", x, Y(x));
+            printf("%.2f\t\t%.6f\n", x, Y(x));
         }
     }
 
@@ -55,6 +65,15 @@ int main()
 double Y(const double x)
 {
     return sqrt(1.0 - x) - tan(x);
+}
+
+int isValidRange(const double beginning, const double end, const double step)
+{
+    if (step <= 0.0 || beginning > end)
+    {
+        return 0;
+    }
+    return 1;
 }
 
 double getDouble()
@@ -67,3 +86,4 @@ double getDouble()
     }
     return val;
 }
+
