@@ -18,7 +18,7 @@ double getPositiveDouble();
  * @param s Вторая сторона второго дома.
  * @return true, если оба дома можно разместить на участке, иначе false.
  */
-bool canPlaceHouses(double a, double b, double p, double q, double r, double s);
+bool canPlaceHouses(const double a, const double b, const double p, const double q, const double r, const double s);
 
 /**
  * @brief Точка входа в программу.
