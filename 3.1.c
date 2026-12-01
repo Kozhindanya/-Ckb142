@@ -49,7 +49,7 @@ int main()
     printf("x\t\tY\n");
     for (double x = beginning; x <= end + DBL_EPSILON; x += step)
     {
-        if (x > 1.0 || cos(x) == 0.0)
+        if (x > 1.0 || fabs(cos(x)) <= DBL_EPSILON)
         {
             printf("%.2f\t\tОтсутствует решение\n", x);
         }
